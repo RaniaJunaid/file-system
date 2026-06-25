@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OMNI File System</title>
+<link rel="stylesheet" href="styles.css">
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: #222;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 40px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 0px 20px rgba(0,0,0,0.1);
+}
+
+header {
+    text-align: center;
+    padding: 20px;
+    background: #4b1fa3;
+    color: white;
+    border-radius: 12px 12px 0 0;
+    margin-bottom: 30px;
+}
+
+header h1 {
+    margin: 0;
+}
+
+#login-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    max-width: 350px;
+    margin: 0 auto 30px;
+    padding: 25px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0px 0px 12px rgba(0,0,0,0.1);
+}
+
+#login-section input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#login-section button {
+    padding: 12px 20px;
+    border-radius: 6px;
+    background: #4b1fa3;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+#login-section button:hover {
+    background: #3d1885;
+}
+
+/* main content styling */
+#main-content {
+    display: none;
+}
+
+.tabs {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+}
+
+.tab-button {
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    background: #e0e0ff;
+    color: #4b1fa3;
+    cursor: pointer;
+}
+
+.tab-button.active {
+    background: #4b1fa3;
+    color: white;
+}
+
+.tab-content {
+    display: none;
+    background: #fff;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 20px;
+    border: 1px solid #ddd;
+}
+
+.tab-content.active {
+    display: block;
+}
+
+.operation {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 2px solid #eee;
+}
+
+.operation h4 {
+    color: #4b1fa3;
+    margin-top: 0;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    margin: 5px 0;
+}
+
+textarea {
+    height: 80px;
+}
+
+button {
+    margin-top: 5px;
+}
+
+#response-area {
+    background: #f0f0ff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+}
+
+#response-log {
+    height: 200px;
+    overflow-y: auto;
+    background: white;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+#user-info {
+    margin-bottom: 20px;
+}
+#read-result {
+    white-space: pre-wrap;      
+    word-wrap: break-word;      
+    overflow-wrap: break-word;  
+    max-width: 100%;           
+}
+.result {
+    background: var(--light);
+    padding: 20px;
+    margin-top: 15px;
+    border-radius: 12px;
+    border: 1px solid var(--gray-light);
+    font-family: 'Courier New', monospace;
+    white-space: pre-wrap;       
+    word-wrap: break-word;       
+    overflow-wrap: break-word;   
+    max-height: 300px;
+    overflow-y: auto;
+    font-size: 13px;
+    line-height: 1.4;
+    transition: all 0.3s ease;
+}
+</style>
+</head>
+<body>
+
+<header>
+    <h1>OMNI File System</h1>
+</header>
+
+<div class="container">
+
+    <!-- LOGIN SECTION -->
+    <div id="login-section">
+        <input type="text" id="username" placeholder="Username" value="admin">
+        <input type="password" id="password" placeholder="Password" value="admin123">
+        <button onclick="login()">Login</button>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div id="main-content">
+
+        <div id="user-info">
+            <span id="welcome-message"></span>
+            <button onclick="logout()">Logout</button>
+        </div>
+
+        <div class="tabs">
+            <button class="tab-button active" onclick="openTab('file-ops')">File Operations</button>
+            <button class="tab-button" onclick="openTab('dir-ops')">Directory Operations</button>
+            <button class="tab-button" onclick="openTab('system-ops')">System Info</button>
+            <button class="tab-button" onclick="openTab('user-ops')">User Management</button>
+        </div>
+
+        <!-- Tab Contents (your original structure kept 100%) -->
+        <!-- File Operations Tab -->
+        <div id="file-ops" class="tab-content active">
+            <h3>File Operations</h3>
+            <div class="operation">
+                <h4>Create File</h4>
+                <input type="text" id="create-path" value="/test.txt">
+                <textarea id="create-data">Hello World!</textarea>
+                <button onclick="createFile()">Create File</button>
+            </div>
+            <div class="operation">
+                <h4>Read File</h4>
+                <input type="text" id="read-path" value="/test.txt">
+                <button onclick="readFile()">Read File</button>
+                <div id="read-result"></div>
+            </div>
+            <div class="operation">
+                <h4>Delete File</h4>
+                <input type="text" id="delete-path" value="/test.txt">
+                <button onclick="deleteFile()">Delete File</button>
+            </div>
+            <div class="operation">
+                <h4>Edit File</h4>
+                <input type="text" id="edit-path" value="/test.txt">
+                <textarea id="edit-data">Updated content</textarea>
+                <input type="number" id="edit-index" value="0">
+                <button onclick="editFile()">Edit File</button>
+            </div>
+            <div class="operation">
+                <h4>Rename File</h4>
+                <input type="text" id="old-path" value="/test.txt">
+                <input type="text" id="new-path" value="/renamed.txt">
+                <button onclick="renameFile(event)">Rename File</button>
+            </div>
+            <div class="operation">
+                <h4>Truncate File</h4>
+                <input type="text" id="truncate-path" value="/test.txt">
+                <button onclick="truncateFile()">Truncate File</button>
+            </div>
+        </div>
+
+        <!-- Directory Operations -->
+        <div id="dir-ops" class="tab-content">
+            <h3>Directory Operations</h3>
+            <div class="operation">
+                <h4>Create Directory</h4>
+                <input type="text" id="create-dir-path" value="/new_folder">
+                <button onclick="createDirectory()">Create Directory</button>
+            </div>
+            <div class="operation">
+                <h4>List Directory</h4>
+                <input type="text" id="list-dir-path" value="/">
+                <button onclick="listDirectory()">List Directory</button>
+                <div id="list-dir-result"></div>
+            </div>
+            <div class="operation">
+                <h4>Delete Directory</h4>
+                <input type="text" id="delete-dir-path" value="/new_folder">
+                <button onclick="deleteDirectory()">Delete Directory</button>
+            </div>
+        </div>
+
+        <!-- System Info -->
+        <div id="system-ops" class="tab-content">
+            <h3>System Information</h3>
+            <div class="operation">
+                <button onclick="getStats()">Get System Stats</button>
+                <div id="stats-result"></div>
+            </div>
+            <div class="operation">
+                <h4>File Metadata</h4>
+                <input type="text" id="metadata-path" value="/test.txt">
+                <button onclick="getMetadata()">Get Metadata</button>
+                <div id="metadata-result"></div>
+            </div>
+        </div>
+
+        <!-- User Management -->
+        <div id="user-ops" class="tab-content">
+            <h3>User Management</h3>
+            <div class="operation">
+                <button onclick="listUsers()">List Users</button>
+                <div id="users-result"></div>
+            </div>
+            <div class="operation">
+                <h4>Create User</h4>
+                <input type="text" id="new-username" value="testuser">
+                <input type="password" id="new-password" value="test123">
+                <select id="user-role">
+                    <option value="normal">Normal</option>
+                    <option value="admin">Admin</option>
+                </select>
+                <button onclick="createUser()">Create User</button>
+            </div>
+            <div class="operation">
+                <h4>Delete User</h4>
+                <input type="text" id="delete-username" value="testuser">
+                <button onclick="deleteUser()">Delete User</button>
+            </div>
+        </div>
+
+        <div id="response-area">
+            <h3>Server Responses</h3>
+            <div id="response-log"></div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

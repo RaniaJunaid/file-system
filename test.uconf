@@ -1,0 +1,6 @@
+total_size = 10485760
+header_size = 500
+block_size = 4096
+max_filename_length = 255
+max_files = 1024
+max_users = 16;
